@@ -1,0 +1,17 @@
+name: 💡 Nueva idea
+description: Propón una mejora o función nueva
+labels: [enhancement]
+body:
+  - type: textarea
+    id: problema
+    attributes:
+      label: ¿Qué problema resuelve?
+    validations:
+      required: true
+  - type: textarea
+    id: propuesta
+    attributes:
+      label: Propuesta
+      description: ¿Cómo te imaginas que funcione?
+    validations:
+      required: true

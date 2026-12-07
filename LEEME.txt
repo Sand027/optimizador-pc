@@ -1,0 +1,26 @@
+﻿OPTIMIZADOR PC
+==============
+
+Limpia caché y archivos basura, encuentra archivos grandes y duplicados,
+administra procesos, tiene un modo enfoque y controla qué programas
+arrancan con Windows.
+
+REQUISITOS
+- Windows 10 u 11. No hay que instalar nada más.
+
+CÓMO ABRIRLA
+1. Copia OptimizadorPC.exe a donde quieras (Escritorio, Documentos...).
+2. Doble clic.
+3. Si aparece "Windows protegió su PC": clic en "Más información" y luego
+   en "Ejecutar de todas formas". Sale porque la app no tiene firma digital.
+
+PRIMEROS PASOS
+- Resumen > "Buscar recomendaciones": te dice en qué se te va el espacio.
+- Limpieza > "1. Analizar" solo mide; "2. Limpiar" borra temporales y caché
+  (pide confirmación antes).
+- Archivos: lo que borres va a la papelera de reciclaje (se puede recuperar).
+- Para limpiar también los temporales de Windows: Resumen >
+  "Reiniciar como administrador".
+
+Todo lo que la app borra queda anotado en:
+  %LOCALAPPDATA%\OptimizadorPC\registro.log

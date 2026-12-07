@@ -1,0 +1,25 @@
+name: Publicar versión
+
+# Crea un tag como v1.1.0 y GitHub construye el .exe y lo sube a Releases.
+on:
+  push:
+    tags: ["v*"]
+
+permissions:
+  contents: write
+
+jobs:
+  publicar:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Construir
+        shell: powershell
+        run: powershell -NoProfile -ExecutionPolicy Bypass -File build.ps1
+      - name: Subir a Releases
+        env:
+          GH_TOKEN: ${{ github.token }}
+        shell: bash
+        run: |
+          gh release create "$GITHUB_REF_NAME" dist/OptimizadorPC.exe dist/OptimizadorPC.zip \
+            --title "Optimizador PC $GITHUB_REF_NAME" --generate-notes

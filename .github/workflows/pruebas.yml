@@ -1,0 +1,37 @@
+name: Pruebas
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  pruebas:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Sintaxis del script
+        shell: powershell
+        run: |
+          $errores = $null
+          [void][Management.Automation.Language.Parser]::ParseFile("$PWD\OptimizadorPC.ps1", [ref]$null, [ref]$errores)
+          if ($errores) { $errores; exit 1 }
+      - name: Análisis estático (PSScriptAnalyzer, solo errores)
+        shell: powershell
+        run: |
+          $r = Invoke-ScriptAnalyzer -Path OptimizadorPC.ps1 -Severity Error
+          $r | Format-Table -AutoSize
+          if ($r) { exit 1 }
+      - name: Interfaz completa sin mostrar ventana (-Prueba)
+        shell: powershell
+        run: powershell -NoProfile -STA -ExecutionPolicy Bypass -File OptimizadorPC.ps1 -Prueba
+      - name: Análisis en consola, sin borrar nada (-Analizar)
+        shell: powershell
+        run: powershell -NoProfile -ExecutionPolicy Bypass -File OptimizadorPC.ps1 -Analizar
+      - name: Construir el .exe
+        shell: powershell
+        run: powershell -NoProfile -ExecutionPolicy Bypass -File build.ps1
+      - uses: actions/upload-artifact@v4
+        with:
+          name: OptimizadorPC
+          path: dist/OptimizadorPC.zip

@@ -1,0 +1,5 @@
+blank_issues_enabled: false
+contact_links:
+  - name: 🔒 Reportar una vulnerabilidad
+    url: https://github.com/Sand027/optimizador-pc/security/advisories/new
+    about: Las fallas de seguridad se reportan en privado.

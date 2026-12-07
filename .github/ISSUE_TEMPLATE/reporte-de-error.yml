@@ -1,0 +1,32 @@
+name: 🐛 Reporte de error
+description: Algo no funciona como debería
+labels: [bug]
+body:
+  - type: textarea
+    id: que-paso
+    attributes:
+      label: ¿Qué pasó?
+    validations:
+      required: true
+  - type: textarea
+    id: pasos
+    attributes:
+      label: Pasos para reproducirlo
+    validations:
+      required: true
+  - type: dropdown
+    id: pestana
+    attributes:
+      label: Pestaña
+      options: [Resumen, Limpieza, Archivos, Procesos, Modo enfoque, Inicio, El .exe no abre]
+  - type: textarea
+    id: registro
+    attributes:
+      label: Líneas del registro (opcional)
+      description: "Últimas líneas de %LOCALAPPDATA%\OptimizadorPC\registro.log. Quita rutas con tu nombre si lo prefieres."
+      render: text
+  - type: input
+    id: windows
+    attributes:
+      label: Versión de Windows
+      placeholder: Windows 11 24H2
