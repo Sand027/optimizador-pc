@@ -793,9 +793,24 @@ $filesBar.Controls.Add((New-Button 'Duplicados' { Invoke-Duplicates } $true))
 $filesBar.Controls.Add($lblMin); $filesBar.Controls.Add($numMin)
 
 $filesBar2 = New-Bar
+function Set-DuplicateChecks {
+    $oldest = @{}
+    foreach ($item in $lvFiles.Items) {
+        $group = $item.Tag.Group
+        if (-not $group) { continue }
+        $keep = $oldest[$group]
+        if ($null -eq $keep -or $item.Tag.Modified -lt $keep.Tag.Modified -or
+            ($item.Tag.Modified -eq $keep.Tag.Modified -and $item.Tag.Path -clt $keep.Tag.Path)) {
+            $oldest[$group] = $item
+        }
+    }
+    foreach ($item in $lvFiles.Items) {
+        $group = $item.Tag.Group
+        if ($group) { $item.Checked = -not [object]::ReferenceEquals($item, $oldest[$group]) }
+    }
+}
 $filesBar2.Controls.Add((New-Button 'Marcar copias (deja el más antiguo)' {
-    $seen = @{}
-    foreach ($i in $lvFiles.Items) { $g = $i.Tag.Group; if (-not $g) { continue }; $i.Checked = $seen.ContainsKey($g); $seen[$g] = 1 }
+    Set-DuplicateChecks
 }))
 $filesBar2.Controls.Add((New-Button 'Abrir ubicación' {
     $i = @($lvFiles.SelectedItems) + @($lvFiles.CheckedItems) | Select-Object -First 1
@@ -1030,6 +1045,19 @@ $form.Add_Shown({ [void][OPC.Native]::CpuPercent(); Update-Meters; $timer.Start(
 $form.Add_FormClosing({ $timer.Stop(); [OPC.Scan]::Cancel = $true; if ($script:FocusSaved) { Stop-Focus } })
 
 if ($Prueba) {
+    # Filas en orden inverso y dos fechas iguales. No se accede al disco.
+    $rows = foreach ($n in 3, 2, 1, 5, 4) {
+        [pscustomobject]@{
+            Name = "archivo$n"; Path = "archivo$n"; Bytes = 1; Files = 1; IsDir = $false
+            Group = if ($n -le 3) { 1 } else { 2 }
+            Modified = ([datetime]'2026-01-01').AddDays([Math]::Min($n, 4))
+        }
+    }
+    Show-Entries $rows 'Prueba'
+    Set-DuplicateChecks
+    $marked = ($lvFiles.Items | Where-Object { $_.Checked } | ForEach-Object { $_.Tag.Name }) -join ','
+    if ($marked -ne 'archivo3,archivo2,archivo5') { throw "Selección incorrecta: $marked" }
+    'OK: conserva el más antiguo por grupo y desempata por ruta'
     Update-Meters; Update-Processes; Update-FocusLists; Update-Startup
     "OK: pestañas=$($tabs.TabPages.Count) procesos=$($lvProc.Items.Count) inicio=$($lvStart.Items.Count) enfoque=$($lstFocus.Items.Count)/$($clbDistract.Items.Count) CPU=$($mCpu.Val.Text) RAM=$($mRam.Val.Text) Disco=$($mDisk.Val.Text)"
     $form.Dispose(); return
