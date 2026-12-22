@@ -1,26 +1,19 @@
-﻿OPTIMIZADOR PC
-==============
+OPTIMIZADOR PC
 
-Limpia caché y archivos basura, encuentra archivos grandes y duplicados,
-administra procesos, tiene un modo enfoque y controla qué programas
-arrancan con Windows.
+Aplicación portátil para Windows 10 y 11.
+Abre OptimizadorPC.exe para revisar el uso de espacio y los archivos duplicados.
+Esta compilación no lleva firma digital.
 
-REQUISITOS
-- Windows 10 u 11. No hay que instalar nada más.
+LIMPIEZA
+Pulsa Analizar para preparar la lista de archivos temporales y de caché.
+Revisa las categorías seleccionadas y confirma si quieres borrarlas.
+Los archivos nuevos o modificados tras el análisis se omiten.
+Vaciar la papelera requiere una confirmación por separado.
 
-CÓMO ABRIRLA
-1. Copia OptimizadorPC.exe a donde quieras (Escritorio, Documentos...).
-2. Doble clic.
-3. Si aparece "Windows protegió su PC": clic en "Más información" y luego
-   en "Ejecutar de todas formas". Sale porque la app no tiene firma digital.
+ARCHIVOS
+Abre una carpeta y busca archivos grandes o duplicados.
+En duplicados, revisa la columna Acción. Cada grupo debe conservar
+al menos una copia comprobada.
+Los archivos seleccionados se envían a la papelera de Windows.
 
-PRIMEROS PASOS
-- Resumen > "Buscar recomendaciones": te dice en qué se te va el espacio.
-- Limpieza > "1. Analizar" solo mide; "2. Limpiar" borra temporales y caché
-  (pide confirmación antes).
-- Archivos: lo que borres va a la papelera de reciclaje (se puede recuperar).
-- Para limpiar también los temporales de Windows: Resumen >
-  "Reiniciar como administrador".
-
-Todo lo que la app borra queda anotado en:
-  %LOCALAPPDATA%\OptimizadorPC\registro.log
+El registro está en %LOCALAPPDATA%\OptimizadorPC\registro.log.
